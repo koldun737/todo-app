@@ -17,6 +17,7 @@ dependencies {
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.0")
 }
+
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
@@ -29,8 +30,8 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            // Замените на ваш логин и имя репозитория
-            url = uri("https://maven.pkg.github.com/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ")
+            // ВАЖНО: Замените ссылку на ваш реальный репозиторий!
+            url = uri("https://maven.pkg.github.com/koldun737/todo-app")
             credentials {
                 username = System.getenv("GITHUB_ACTOR")
                 password = System.getenv("GITHUB_TOKEN")
@@ -45,7 +46,6 @@ application {
 
 tasks.test {
     useJUnitPlatform()
-
 }
 
 tasks.shadowJar {
