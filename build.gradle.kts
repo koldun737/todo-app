@@ -1,0 +1,55 @@
+plugins {
+    application
+    id("com.gradleup.shadow") version "8.3.6"
+    `maven-publish`
+}
+
+group = "org.example"
+version = "1.0.0"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.0")
+}
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            groupId = "org.example"
+            artifactId = "todo-app"
+            version = "1.0.0"
+            from(components["java"])
+        }
+    }
+    repositories {
+        maven {
+            name = "GitHubPackages"
+            // Замените на ваш логин и имя репозитория
+            url = uri("https://maven.pkg.github.com/ВАШ_ЛОГИН/ВАШ_РЕПОЗИТОРИЙ")
+            credentials {
+                username = System.getenv("GITHUB_ACTOR")
+                password = System.getenv("GITHUB_TOKEN")
+            }
+        }
+    }
+}
+
+application {
+    mainClass.set("org.example.Main")
+}
+
+tasks.test {
+    useJUnitPlatform()
+
+}
+
+tasks.shadowJar {
+    archiveBaseName.set("todo-app")
+    archiveClassifier.set("all")
+    archiveVersion.set("")
+}
